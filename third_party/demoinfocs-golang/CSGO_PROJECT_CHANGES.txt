@@ -1,0 +1,23 @@
+THIS IS A COPY OF THE DEMOINFOCS LIBRARY WITH TWO SMALL FIXES
+=============================================================
+
+Library: github.com/markus-wa/demoinfocs-golang, version 4.5.1 (the last
+version that reads CS:GO recordings). Licence: LICENSE.md in this folder.
+
+The reader (cs-demo-stats and cs-clip.exe) is built against this copy, not
+the one on the internet. go.mod in the folder above says so with a
+"replace" line. Copied and changed on 26 October 2026.
+
+Every change is marked "CS:GO PROJECT CHANGE" in the code:
+
+1. pkg/demoinfocs/game_events.go, botTakeover
+   A player the recording never named taking over a bot used to crash the
+   library, which stopped the whole recording being read part way through.
+   Now that one event is skipped.
+
+2. pkg/demoinfocs/stringtables.go, updatePlayerFromRawIfExists
+   A player first seen before their player list entry arrived stayed
+   "unknown" for the whole recording, even once the entry came. Now they are
+   linked to their user id when it does, so their kills and deaths count.
+
+The *_test.go files and test data were left out to keep the copy small.
